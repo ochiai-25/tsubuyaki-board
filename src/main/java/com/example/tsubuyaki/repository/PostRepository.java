@@ -7,5 +7,7 @@ import java.util.List;
 
 public interface PostRepository extends JpaRepository<Post, Long> {
 
-    List<Post> findTop50ByOrderByCreatedAtDesc();
+    List<Post> findTop50ByDeletedAtIsNullOrderByCreatedAtDesc();
+
+    List<Post> findTop50ByBodyContainingAndDeletedAtIsNullOrderByCreatedAtDesc(String keyword);
 }

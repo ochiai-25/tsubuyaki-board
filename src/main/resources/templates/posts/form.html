@@ -7,23 +7,48 @@
     <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
-<main>
-    <h1>新規投稿</h1>
-    <nav>
-        <a href="/posts" th:href="@{/posts}">一覧に戻る</a>
-    </nav>
+<header class="topbar">
+    <div class="topbar__inner">
+        <a class="brand" href="/posts" th:href="@{/posts}">社内つぶやきボード</a>
+        <nav class="topbar__nav" aria-label="主要ナビゲーション">
+            <a href="/posts" th:href="@{/posts}">一覧に戻る</a>
+        </nav>
+    </div>
+</header>
+<main class="app-shell app-shell--narrow">
+    <h1 class="page-title">新規投稿</h1>
 
-    <form action="/posts" th:action="@{/posts}" th:object="${postForm}" method="post">
-        <div>
+    <form action="/posts" th:action="@{/posts}" th:object="${postForm}" method="post" class="post-form">
+        <div class="form-field">
             <label for="author">投稿者</label>
-            <input type="text" id="author" th:field="*{author}" maxlength="30" required>
+            <input type="text" id="author" th:field="*{author}" maxlength="30" required placeholder="名前">
             <p class="error" th:if="${#fields.hasErrors('author')}" th:errors="*{author}">エラー</p>
         </div>
-        <div>
+        <div class="form-field">
             <label for="body">本文 (280 文字まで)</label>
-            <textarea id="body" th:field="*{body}" maxlength="280" rows="4" required></textarea>
+            <textarea id="body" th:field="*{body}" maxlength="280" rows="6" required
+                      placeholder="いま共有したいこと"></textarea>
             <p class="error" th:if="${#fields.hasErrors('body')}" th:errors="*{body}">エラー</p>
         </div>
+        <fieldset class="avatar-picker">
+            <legend>アバター色</legend>
+            <label>
+                <input type="radio" th:field="*{avatarColor}" value="red" required>
+                <span class="avatar-picker__swatch avatar-picker__swatch--red"></span>
+                <span>赤</span>
+            </label>
+            <label>
+                <input type="radio" th:field="*{avatarColor}" value="blue" required>
+                <span class="avatar-picker__swatch avatar-picker__swatch--blue"></span>
+                <span>青</span>
+            </label>
+            <label>
+                <input type="radio" th:field="*{avatarColor}" value="green" required>
+                <span class="avatar-picker__swatch avatar-picker__swatch--green"></span>
+                <span>緑</span>
+            </label>
+            <p class="error" th:if="${#fields.hasErrors('avatarColor')}" th:errors="*{avatarColor}">エラー</p>
+        </fieldset>
         <button type="submit">投稿</button>
     </form>
 </main>

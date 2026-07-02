@@ -31,7 +31,7 @@ class SamplePostServiceTest {
     @Test
     @DisplayName("Service_findLatest50_最新50件取得をRepositoryに委譲する")
     void findLatest50_delegatesToRepository() {
-        given(postRepository.findTop50ByOrderByCreatedAtDesc()).willReturn(Collections.emptyList());
+        given(postRepository.findTop50ByDeletedAtIsNullOrderByCreatedAtDesc()).willReturn(Collections.emptyList());
 
         assertThat(postService.findLatest50()).isEmpty();
     }

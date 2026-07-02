@@ -7,21 +7,39 @@
     <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
-<main>
-    <h1>投稿詳細</h1>
-    <nav>
-        <a href="/posts" th:href="@{/posts}">一覧に戻る</a>
-        |
-        <a href="/posts/new" th:href="@{/posts/new}">新規投稿</a>
-    </nav>
+<header class="topbar">
+    <div class="topbar__inner">
+        <a class="brand" href="/posts" th:href="@{/posts}">社内つぶやきボード</a>
+        <nav class="topbar__nav" aria-label="主要ナビゲーション">
+            <a href="/posts" th:href="@{/posts}">一覧に戻る</a>
+            <a href="/posts/new" th:href="@{/posts/new}">新規投稿</a>
+        </nav>
+    </div>
+</header>
+<main class="app-shell app-shell--narrow">
+    <h1 class="page-title">投稿詳細</h1>
 
-    <article class="post">
-        <header>
-            <span class="post__author" th:text="${post.author}">投稿者</span>
+    <article class="post-card">
+        <header class="post-card__header">
+            <span class="post__author"
+                  th:style="|background-color: ${post.avatarColor};|"
+                  th:text="${post.author}">投稿者</span>
             <span class="post__created-at"
                   th:text="${#temporals.format(post.createdAt, 'yyyy-MM-dd HH:mm')}">2026-05-23 09:00</span>
         </header>
-        <p class="post__body" th:text="${post.body}">本文</p>
+        <div class="post-card__media post-card__media--large" aria-hidden="true"></div>
+        <div class="post-card__content">
+            <p class="post__body" th:text="${post.body}">本文</p>
+        </div>
+        <div class="post__likes">
+            <span class="post__likes-count">いいね数 <strong th:text="${likeCount}">0</strong></span>
+            <form action="/posts/1/likes" th:action="@{/posts/{id}/likes(id=${postId})}" method="post">
+                <button type="submit">Like</button>
+            </form>
+            <form action="/posts/1/delete" th:action="@{/posts/{id}/delete(id=${postId})}" method="post">
+                <button type="submit">削除</button>
+            </form>
+        </div>
     </article>
 </main>
 </body>
